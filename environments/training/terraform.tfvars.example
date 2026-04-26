@@ -1,0 +1,43 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is gitignored — never commit it.
+
+# ── GCP Project ───────────────────────────────────────────────────────────────
+project_id         = "my-gcp-project-id"
+billing_account_id = "XXXXXX-XXXXXX-XXXXXX"
+region             = "us-central1"
+zone               = "us-central1-b"   # -b often has better A100 preemptible availability
+
+# ── Instance ─────────────────────────────────────────────────────────────────
+# NOTE: A100 requires a2-highgpu-1g machine type — cannot use n1-standard-*
+instance_name         = "ml-training"
+machine_type          = "a2-highgpu-1g"   # 12 vCPU, 85GB RAM, 1x A100
+gpu_type              = "nvidia-tesla-a100"
+gpu_count             = 1
+disk_size_gb          = 200
+preemptible           = true
+auto_shutdown_minutes = 120   # 2 hours — long enough for typical training runs
+
+# ── Budget ────────────────────────────────────────────────────────────────────
+monthly_budget_usd = 200
+alert_email        = "you@example.com"
+
+# ── Storage ───────────────────────────────────────────────────────────────────
+# Use the same bucket as dev — datasets are shared across environments
+bucket_name = "my-project-ml-data"
+
+# ── SSH ───────────────────────────────────────────────────────────────────────
+ssh_user       = "mluser"
+ssh_public_key = "ssh-rsa AAAA... your-key-comment"
+
+# Restrict SSH to your home IP — find it with: curl -s ifconfig.me
+allowed_ssh_cidr = "YOUR.HOME.IP.ADDRESS/32"
+
+# ── Kaggle ────────────────────────────────────────────────────────────────────
+kaggle_secret_name = "kaggle-api-credentials"
+
+# ── Optional: pre-download dataset and kick off training on startup ───────────
+# startup_script_extra = <<-EOT
+#   kaggle_get_competition 'my-competition'
+#   cd /mnt/gcs-ml && python /mnt/gcs-ml/scripts/train.py --data /mnt/gcs-ml/datasets/competitions/my-competition
+# EOT
+startup_script_extra = ""

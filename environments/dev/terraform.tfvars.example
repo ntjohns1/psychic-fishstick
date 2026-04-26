@@ -1,0 +1,39 @@
+# Copy this file to terraform.tfvars and fill in your values.
+# terraform.tfvars is gitignored — never commit it.
+
+# ── GCP Project ───────────────────────────────────────────────────────────────
+project_id         = "my-gcp-project-id"
+billing_account_id = "XXXXXX-XXXXXX-XXXXXX"
+region             = "us-central1"
+zone               = "us-central1-a"
+
+# ── Instance ─────────────────────────────────────────────────────────────────
+instance_name         = "ml-dev"
+machine_type          = "n1-standard-4"   # 4 vCPU, 15GB RAM
+gpu_type              = "nvidia-tesla-t4"
+gpu_count             = 1
+disk_size_gb          = 50
+preemptible           = true
+auto_shutdown_minutes = 30   # shuts down after 30 min of GPU idle
+
+# ── Budget ────────────────────────────────────────────────────────────────────
+monthly_budget_usd = 50
+alert_email        = "you@example.com"
+
+# ── Storage ───────────────────────────────────────────────────────────────────
+bucket_name = "my-project-ml-data"   # must be globally unique
+
+# ── SSH ───────────────────────────────────────────────────────────────────────
+ssh_user       = "mluser"
+ssh_public_key = "ssh-rsa AAAA... your-key-comment"
+
+# Restrict SSH to your home IP — find it with: curl -s ifconfig.me
+allowed_ssh_cidr = "YOUR.HOME.IP.ADDRESS/32"
+
+# ── Kaggle ────────────────────────────────────────────────────────────────────
+kaggle_secret_name = "kaggle-api-credentials"
+
+# ── Optional: extra commands to run on startup ───────────────────────────────
+# Example: pre-download a competition dataset
+# startup_script_extra = "kaggle_get_competition 'titanic'"
+startup_script_extra = ""
